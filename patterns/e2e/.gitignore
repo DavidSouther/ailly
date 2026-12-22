@@ -3,3 +3,4 @@ evals/reports/
 evals/judges/
 evals/scripts/__pycache__/
 .env
+AGENTS.md

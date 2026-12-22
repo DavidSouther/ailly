@@ -8,7 +8,7 @@ An agent skills collection for Domain-Driven Design, software design patterns, r
 
 Claude Code uses the `.claude-plugin/` directories as its marketplace adapter.
 
-1. Add the marketplace from GitHub: run `/plugin marketplace add davidsouther/domain-driven-design`.
+1. Add the marketplace from GitHub: run `/plugin marketplace add davidsouther/ailly`.
    * You can also run `/plugin` to open the interactive browser and add it from the **Marketplaces** tab.
 2. Install the skills with `/plugin install <name>@ailly` — install `general`, `developer`, `patterns`, and `research` (`domain` is optional). Browse and toggle them anytime from the **Installed** tab of `/plugin`.
 
@@ -25,7 +25,7 @@ Repo-local Codex marketplace metadata lives at `.agents/plugins/marketplace.json
 
 On [pi](https://github.com/badlogic/pi-mono), Ailly's workflow is implemented as tools rather than prose. The skills describe the process; the extensions in `.pi/extensions/` carry out the mechanical parts — spawning subagents, naming folders, checking that promised files exist — so those steps don't depend on a model following instructions correctly.
 
-Install with `pi install git:davidsouther/domain-driven-design` from any project. To work on this repo itself, `.pi/settings.json` already self-references the package; approve the project (`pi -a`) and pi discovers the five skill plugins, the `/ailly*` prompt templates in `prompts/`, and the extensions. The root `package.json`'s `pi` manifest (`pi.skills`, `pi.prompts`, `pi.extensions`) contains nothing specific to this checkout's location.
+Install with `pi install git:davidsouther/ailly` from any project. To work on this repo itself, `.pi/settings.json` already self-references the package; approve the project (`pi -a`) and pi discovers the five skill plugins, the `/ailly*` prompt templates in `prompts/`, and the extensions. The root `package.json`'s `pi` manifest (`pi.skills`, `pi.prompts`, `pi.extensions`) contains nothing specific to this checkout's location.
 
 Pi has no built-in `Task` tool, so subagent dispatch is a separate `pi` subprocess per call:
 
@@ -40,6 +40,18 @@ Pi has no built-in `Task` tool, so subagent dispatch is a separate `pi` subproce
 The dispatching tools share one subprocess module and resolve reference paths relative to their own install location, so they work wherever the package is installed. The full tool-mapping table is in `developer/skills/ailly/references/agents/pi.md`.
 
 The slash commands are the same as described below: `/ailly [phase] <request>`, the `/ailly-research` through `/ailly-cleanup` phase shortcuts, `/research <question>`, and `/review <artifact> [specialists]`.
+
+### Antigravity
+
+Install the plugins directly from GitHub with the `agy` CLI:
+
+```sh
+agy plugin install https://github.com/davidsouther/ailly
+```
+
+`agy` detects the repository as a bulk plugins directory and converts each `.claude-plugin/plugin.json` into a native `plugin.json` on install (so `agy plugin validate` warnings about missing native `plugin.json` files are expected). All six plugin directories install without error in one command: `developer`, `domain`, `general`, `patterns`, and `research` provide 23 skills, while `characters` is a Claude Code output-style package with no skills in Antigravity.
+
+> **Local checkout:** Run `agy plugin install <path-to-clone>` to install from a local clone.
 
 ### Other Agent Harnesses
 
