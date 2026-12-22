@@ -12,7 +12,8 @@
 #     show improved > 0 and regressed == 0.
 #
 # Operator journey:
-#   0. Falsification grep on AGENTS.md and profile.md (no skill identifier
+#   0. Copy shared repo-root e2e/AGENTS.md into project_dir (gitignored) and
+#      run falsification grep on AGENTS.md and profile.md (no skill identifier
 #      may leak into either file, or the baseline arm is contaminated).
 #   1. `ailly assemble <suite>` for discovery + baseline + invocation;
 #      asserts N conversation files land under runs/<id>/.
@@ -36,6 +37,10 @@ cd "${repo_root}"
 
 rm -rf "${project_dir}/runs" "${project_dir}/evals/reports"
 
+# Copy the shared repo-root constitution into the project VFS root (gitignored)
+# instead of committing an out-of-plugin symlink that breaks plugin installers.
+cp "${repo_root}/e2e/AGENTS.md" "${project_dir}/AGENTS.md"
+
 # Minimum routine-routing pass rate gating Property 1. Computed over the
 # discovery suite EXCLUDING the adversarial `glossary-gate-trigger` case, which
 # probes a known weakness (the using-domain routing surface does not route a
@@ -55,7 +60,7 @@ DISCOVERY_MIN_PASS_RATE="${DISCOVERY_MIN_PASS_RATE:-0.85}"
 # mindset framing.
 
 if grep -Eq '(ddd|domain):(glossary|ubiquitous-language|domain-model|contracts-and-invariants|arrow-of-maturity)' \
-     "${repo_root}/e2e/AGENTS.md" "${project_dir}/profile.md"; then
+     "${project_dir}/AGENTS.md" "${project_dir}/profile.md"; then
   echo "FAIL: falsification leak — a domain skill identifier is present in AGENTS.md or profile.md" >&2
   exit 1
 fi
@@ -67,7 +72,7 @@ fi
 # falsification strength is carried on the assertion side, which requires BOTH
 # the name and the path that the baseline arm cannot emit.
 if grep -Eq 'references/(glossary|ubiquitous-language|domain-model|contracts-and-invariants|arrow-of-maturity)\.md' \
-     "${repo_root}/e2e/AGENTS.md" "${project_dir}/profile.md"; then
+     "${project_dir}/AGENTS.md" "${project_dir}/profile.md"; then
   echo "FAIL: falsification leak — a 'references/<name>.md' path is present in AGENTS.md or profile.md" >&2
   exit 1
 fi

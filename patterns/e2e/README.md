@@ -29,7 +29,7 @@ blueprint is `.ailly/developer/2026-05-29-A-skill-evals/design.md`.
 
 ```
 patterns/e2e/
-├── AGENTS.md            → symlink to ../../e2e/AGENTS.md (shared coding-agent constitution)
+├── AGENTS.md            copied from ../../e2e/AGENTS.md by ci.sh (gitignored)
 ├── skills/             → symlink to ../skills (the live patterns skills tree)
 ├── profile.md          harness purpose + Full axis profile + TypeScript pin
 ├── assemblies/         discovery.yaml (8 cases), invocation.yaml + baseline.yaml (6 skills)
@@ -43,15 +43,14 @@ patterns/e2e/
 └── runs/, evals/reports/   gitignored; produced by ci.sh
 ```
 
-### Live skills via in-project symlinks
+### Shared `AGENTS.md` without escaping symlinks
 
 Ailly mounts the `-p` project as a `vfs::PhysicalFS` jailed to that root; `vfs`'s
 path join clamps `..`, so a prefix path cannot reference a file outside the project
-directory. The blueprint's out-of-project live paths (`../skills/...`,
-`../../e2e/AGENTS.md`) therefore do not resolve against this build. The live intent
-is preserved with two in-project symlinks the OS follows at read time:
-`skills → ../skills` and `AGENTS.md → ../../e2e/AGENTS.md`. Editing a source skill is
-reflected on the next `assemble` — no vending step.
+directory. Rather than committing an escaping symlink (which breaks plugin
+installers such as Antigravity's `agy plugin install`), `ci.sh` copies
+`../../e2e/AGENTS.md` into `patterns/e2e/AGENTS.md` (gitignored) before running
+`ailly assemble`. Editing `e2e/AGENTS.md` is reflected on the next `ci.sh` run.
 
 ## Running
 

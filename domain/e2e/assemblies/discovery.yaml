@@ -1,10 +1,9 @@
 name: discovery
 model: claude-sonnet-4-6
 
-# Prefix files are referenced through in-jail symlinks because ailly roots the
-# project VFS at -p and forbids `..` from escaping it: `AGENTS.md` -> the shared
-# repo-root e2e/AGENTS.md, `skills` -> the live (unmodified) plugin skills dir.
-# Single source of truth, no vended copies.
+# Prefix files stay within the project VFS at -p (`ci.sh` copies repo-root
+# e2e/AGENTS.md to ./AGENTS.md, gitignored). Skills load via `kind: external`
+# from the live plugin directory. Single source of truth, no escaping symlinks.
 
 matrix:
   case:

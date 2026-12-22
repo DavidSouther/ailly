@@ -35,11 +35,14 @@ cd "${repo_root}"
 
 rm -rf "${project_dir}/runs" "${project_dir}/evals/reports"
 
+# Copy the shared repo-root constitution into the project VFS root (gitignored)
+# instead of committing an out-of-plugin symlink that breaks plugin installers.
+cp "${repo_root}/e2e/AGENTS.md" "${project_dir}/AGENTS.md"
+
 # --- CUJ 0: falsification grep ----------------------------------------------
 # Fail if the coding-agent constitution or the harness profile leaks a
 # plugin-prefixed skill identifier into the baseline arm's context. Both are the
-# in-project files the baseline prefix loads (AGENTS.md is a symlink to the shared
-# e2e/AGENTS.md; grep -L follows it).
+# in-project files the baseline prefix loads.
 for f in "${project_dir}/AGENTS.md" "${project_dir}/profile.md"; do
   if grep -E 'patterns:[a-z][a-z-]+' "${f}" >/dev/null 2>&1; then
     echo "FAIL: ${f#"${repo_root}/"} contains a 'patterns:*' identifier; the baseline arm leaks the answer." >&2

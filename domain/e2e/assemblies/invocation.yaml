@@ -1,8 +1,8 @@
 name: invocation
 model: claude-sonnet-4-6
 
-# See discovery.yaml for why prefix files are reached through in-jail symlinks
-# (`AGENTS.md` -> shared constitution, `skills` -> live plugin skills).
+# See discovery.yaml for how `ci.sh` copies repo-root e2e/AGENTS.md to
+# ./AGENTS.md (gitignored) while skills load via `kind: external`.
 
 matrix:
   skill:
